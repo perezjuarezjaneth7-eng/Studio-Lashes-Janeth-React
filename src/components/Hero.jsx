@@ -1,0 +1,41 @@
+import hero from '../assets/modelo-img.png'
+
+function Hero() {
+  return (
+    <section id="inicio" className="hero-section">
+
+      <div className="hero-image">
+        <img src={hero} alt="Studio Lashes Janeth" />
+      </div>
+
+      <div className="hero-content">
+        <h1>
+          <span>Tu mejor versión</span>
+          <span>empieza aquí</span>
+        </h1>
+
+        <p>
+          <strong>Extensiones de pestañas,</strong> maquillaje
+          <br />
+          profesional, laminado y depilación de
+          <br />
+          cejas.
+        </p>
+
+        <p className="hero-agenda">
+          <strong>Agenda tu cita hoy ✨</strong>
+        </p>
+
+
+      </div>
+
+<a href="#contacto" className="hero-floating">
+  <i className="bx bxl-whatsapp"></i>
+  <span>Agenda tu cita</span>
+</a>
+
+    </section>
+  )
+}
+
+export default Hero

@@ -1,0 +1,1765 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500&display=swap');
+
+/* =========================
+   HERO PRINCIPAL
+========================= */
+
+.hero-section {
+  position: relative;
+  width: 100%;
+  height: 590px;
+
+  display: flex;
+  flex-direction: row;
+
+  overflow: hidden;
+
+  background: linear-gradient(
+    135deg,
+    #fff0f8 0%,
+    #fdeaf6 55%,
+    #edf3ff 100%
+  );
+}
+
+
+/* =========================
+   MODELO - LADO IZQUIERDO
+========================= */
+
+.hero-image {
+  width: 50%;
+  height: 590px;
+
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+
+  overflow: hidden;
+
+  padding-top: 12px;
+  box-sizing: border-box;
+}
+
+.hero-image img {
+  width: 100%;
+  max-width: none;
+  height: 590px;
+
+  object-fit: contain;
+  object-position: center top;
+
+  display: block;
+
+  transform: none;
+}
+
+
+/* =========================
+   TEXTO - LADO DERECHO
+========================= */
+
+.hero-content {
+  width: 50%;
+  height: 590px;
+
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+
+  padding: 105px 70px 20px 35px;
+}
+
+
+/* =========================
+   TÍTULO PRINCIPAL
+========================= */
+
+.hero-content h1 {
+  margin: 0 0 22px 0;
+  padding: 0;
+
+  font-family: "Brush Script MT", "Segoe Script", cursive;
+  font-size: 48px;
+  line-height: 1.15;
+
+  font-style: normal;
+  font-weight: 600;
+}
+
+.hero-content h1 span {
+  display: block;
+}
+
+.hero-content h1 span:first-child {
+  color: #a82bb6;
+}
+
+.hero-content h1 span:last-child {
+  color: #ed168c;
+  margin-top: 8px;
+}
+
+
+/* =========================
+   DESCRIPCIÓN HERO
+========================= */
+
+.hero-content p {
+  margin: 0;
+  padding: 0;
+
+  max-width: 420px;
+
+  color: #71308f;
+
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.hero-content p strong {
+  color: #71308f;
+  font-weight: 700;
+}
+
+
+/* =========================
+   AGENDA TU CITA HOY
+========================= */
+
+.hero-agenda {
+  margin-top: 6px !important;
+  margin-bottom: 18px !important;
+
+  color: #71308f;
+
+  font-size: 16px !important;
+  font-weight: 700;
+}
+
+
+/* =========================
+   BOTÓN PRINCIPAL
+========================= */
+
+.hero-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 210px;
+
+  padding: 11px 25px;
+
+  border: none;
+  border-radius: 30px;
+
+  color: #ffffff;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  text-decoration: none;
+
+  background: linear-gradient(
+    90deg,
+    #a820b7,
+    #ed168c
+  );
+
+  box-shadow: 0 6px 14px rgba(181, 31, 155, 0.25);
+}
+
+
+/* =========================
+   BOTÓN FLOTANTE HERO
+========================= */
+
+.hero-floating {
+  position: absolute;
+
+  right: 20px;
+  bottom: 18px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 10px 18px;
+
+  border-radius: 30px;
+
+  color: #ffffff;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  text-decoration: none;
+
+  background: linear-gradient(
+    90deg,
+    #a820b7,
+    #ed168c
+  );
+
+  box-shadow: 0 5px 14px rgba(181, 31, 155, 0.25);
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.main-header {
+  width: 100%;
+  height: 105px;
+
+  background: #ffffff;
+
+  border-bottom: 1px solid #f2e7ef;
+}
+
+.header-container {
+  width: 100%;
+  height: 105px;
+
+  padding: 0 45px;
+
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+
+/* =========================
+   LOGO + NOMBRE
+========================= */
+
+.header-brand {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  text-decoration: none;
+
+  flex-shrink: 0;
+}
+
+.header-logo {
+  width: 74px;
+  height: 74px;
+
+  object-fit: contain;
+
+  display: block;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+
+  align-items: flex-start;
+  justify-content: center;
+
+  line-height: 1;
+}
+
+.brand-studio {
+  color: #211d21;
+
+  font-size: 10px;
+  font-weight: 600;
+
+  letter-spacing: 3.5px;
+
+  line-height: 1;
+}
+
+.brand-lashes {
+  color: #b42ca5;
+
+  font-family: "Brush Script MT", "Segoe Script", cursive;
+
+  font-size: 23px;
+  font-weight: 600;
+
+  line-height: 0.9;
+
+  margin-top: 4px;
+}
+
+.brand-janeth {
+  color: #e21883;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  letter-spacing: 2px;
+
+  line-height: 1;
+
+  margin-top: 5px;
+}
+
+
+/* =========================
+   MENÚ
+========================= */
+
+.header-nav {
+  display: flex;
+  align-items: center;
+
+  gap: 48px;
+}
+
+.header-nav a {
+  color: #211d21;
+
+  font-size: 17px;
+  font-weight: 600;
+
+  text-decoration: none;
+
+  padding-bottom: 8px;
+}
+
+.header-nav a:hover {
+  color: #b42ca5;
+}
+
+.header-nav a.active {
+  color: #b42ca5;
+
+  border-bottom: 3px solid #d34ab9;
+}
+
+
+/* =========================
+   RESPONSIVE HEADER + HERO
+========================= */
+
+@media (max-width: 900px) {
+
+  .main-header {
+    height: auto;
+  }
+
+  .header-container {
+    height: auto;
+
+    padding: 15px 20px;
+
+    flex-direction: column;
+
+    gap: 20px;
+  }
+
+  .header-nav {
+    width: 100%;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    flex-wrap: wrap;
+  }
+
+  .header-nav a {
+    font-size: 15px;
+  }
+
+  .hero-section {
+    height: auto;
+
+    flex-direction: column;
+  }
+
+  .hero-image {
+    width: 100%;
+    height: auto;
+
+    padding-top: 0;
+
+    align-items: flex-end;
+  }
+
+  .hero-image img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+
+    object-fit: contain;
+    object-position: center bottom;
+
+    transform: none;
+  }
+
+  .hero-content {
+    width: 100%;
+    height: auto;
+
+    padding: 45px 30px 80px;
+  }
+
+  .hero-content h1 {
+    font-size: 40px;
+  }
+
+  .hero-content p {
+    max-width: 100%;
+    font-size: 16px;
+  }
+
+  .hero-agenda {
+    font-size: 16px !important;
+  }
+
+  .hero-floating {
+    right: 15px;
+    bottom: 15px;
+  }
+}
+
+
+/* =========================
+   NUESTRA HISTORIA
+========================= */
+
+.about-section {
+  position: relative;
+
+  width: 100%;
+  min-height: 795px;
+
+  box-sizing: border-box;
+
+  padding: 20px 0 80px;
+
+  overflow: hidden;
+
+  background: #ffffff;
+}
+
+
+/* =========================
+   FLORES DECORATIVAS
+========================= */
+
+.about-flowers {
+  position: absolute;
+
+  left: 0;
+  bottom: 0;
+
+  width: 470px;
+  height: auto;
+
+  z-index: 0;
+
+  pointer-events: none;
+}
+
+
+/* =========================
+   TÍTULO NUESTRA HISTORIA
+========================= */
+
+.about-title {
+  position: relative;
+
+  z-index: 2;
+
+  text-align: center;
+
+  margin-bottom: 32px;
+}
+
+.about-title h2 {
+  margin: 0;
+  padding: 0;
+
+  color: #a82bb6;
+
+  font-family: "Edwardian Script ITC",
+               "Palace Script MT",
+               "Brush Script MT",
+               cursive;
+
+  font-size: 58px;
+  line-height: 1;
+
+  font-weight: 400;
+  font-style: normal;
+}
+
+.about-title p {
+  margin: 10px 0 0;
+  padding: 0;
+
+  color: #2d292d;
+
+  font-family: "Montserrat", Arial, sans-serif;
+
+  font-size: 25px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+
+/* =========================
+   RECUADRO PRINCIPAL
+========================= */
+
+.about-card {
+  position: relative;
+
+  z-index: 2;
+
+  width: calc(100% - 320px);
+  max-width: 1200px;
+  min-height: 425px;
+
+  margin: 0 auto;
+
+  display: flex;
+  align-items: stretch;
+
+  box-sizing: border-box;
+
+  border: 2px solid #b42ca5;
+  border-radius: 28px;
+
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(255, 239, 249, 0.92) 100%
+  );
+
+  box-shadow: 0 12px 28px rgba(181, 44, 165, 0.10);
+
+  overflow: hidden;
+}
+
+
+/* =========================
+   FOTO NUESTRA HISTORIA
+========================= */
+
+.about-image {
+  width: 50%;
+
+  padding: 17px;
+
+  box-sizing: border-box;
+}
+
+.about-image img {
+  width: 100%;
+  height: 390px;
+
+  display: block;
+
+  object-fit: cover;
+
+  border-radius: 27px;
+}
+
+
+/* =========================
+   TEXTO NUESTRA HISTORIA
+========================= */
+
+.about-text {
+  width: 50%;
+
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+
+  justify-content: flex-start;
+  align-items: flex-start;
+
+  padding: 82px 35px 35px 32px;
+}
+
+.about-text p {
+  width: 100%;
+  max-width: 500px;
+
+  margin: 0 0 24px 0;
+  padding: 0;
+
+  font-family: "Montserrat", Arial, sans-serif;
+
+  font-size: 17px;
+  font-weight: 400;
+
+  line-height: 1.65;
+
+  color: #393239;
+}
+
+.about-text p:last-child {
+  margin-bottom: 0;
+}
+
+
+/* =========================
+   BOTÓN FLOTANTE ABOUT
+========================= */
+
+.about-floating {
+  position: absolute;
+  z-index: 3;
+  right: 25px;
+  bottom: 22px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  padding: 13px 25px;
+  min-width: 200px;
+
+  border-radius: 30px;
+
+  color: #ffffff;
+  font-family: "Montserrat", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+
+  background: linear-gradient(
+    90deg,
+    #a820b7 0%,
+    #ed168c 100%
+  );
+
+  box-shadow: 0 6px 18px rgba(181, 31, 155, 0.30);
+}
+
+.about-floating {
+  gap: 10px;
+}
+
+.about-whatsapp-icon {
+  width: 20px;
+  height: 20px;
+  display: block;
+  flex-shrink: 0;
+  color: #ffffff;
+}
+
+
+.about-floating i {
+  color: #ffffff;
+  font-size: 23px;
+  line-height: 1;
+}
+
+.about-floating span {
+  color: #ffffff;
+  line-height: 1;
+}
+
+
+/* =========================
+   RESPONSIVE - ABOUT
+========================= */
+
+@media (max-width: 900px) {
+
+  .about-section {
+    min-height: auto;
+
+    padding: 35px 20px 100px;
+  }
+
+  .about-title {
+    margin-bottom: 25px;
+  }
+
+  .about-title h2 {
+    font-size: 40px;
+  }
+
+  .about-title p {
+    font-size: 21px;
+  }
+
+  .about-card {
+    width: 100%;
+
+    flex-direction: column;
+  }
+
+  .about-image {
+    width: 100%;
+
+    padding: 15px;
+  }
+
+  .about-image img {
+    width: 100%;
+    height: auto;
+  }
+
+  .about-text {
+    width: 100%;
+
+    padding: 30px;
+  }
+
+  .about-text p {
+    max-width: 100%;
+
+    font-size: 16px;
+  }
+
+  .about-flowers {
+    width: 320px;
+  }
+
+  .about-floating {
+    right: 15px;
+    bottom: 20px;
+  }
+}
+
+/* =========================
+   SERVICIOS
+========================= */
+
+.services-section {
+  position: relative;
+  width: 100%;
+  min-height: auto;
+  padding: 20px 0 70px;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+/* FLORES */
+.services-flowers {
+  position: absolute;
+  left: 0;
+  top: 0;
+
+  width: 470px;
+  height: auto;
+
+  transform: scaleY(-1);
+
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* TÍTULO */
+.services-title {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.services-title h2 {
+  margin: 0;
+
+  font-family: "Edwardian Script ITC",
+               "Palace Script MT",
+               "Brush Script MT",
+               cursive;
+
+  font-size: 58px;
+  line-height: 1;
+  font-weight: 400;
+
+  color: #a82bb6;
+}
+
+.services-title p {
+  margin: 12px 0 0;
+
+  font-family: "Montserrat", Arial, sans-serif;
+  font-size: 25px;
+  font-weight: 400;
+
+  color: #2d292d;
+}
+
+/* CONTENEDOR DE LOS 4 SERVICIOS */
+.services-container {
+  position: relative;
+  z-index: 2;
+
+  width: calc(100% - 320px);
+  max-width: 1200px;
+
+  margin: 65px auto 0;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+
+  gap: 40px;
+}
+
+/* CADA SERVICIO */
+.service-item {
+  position: relative;
+  width: 25%;
+  padding: 12px 10px 10px;
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* MARCO ANIMADO */
+.service-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background:
+    /* ARRIBA: derecha hacia izquierda */
+    linear-gradient(#ed168c, #ed168c)
+    top right / 0% 3px no-repeat,
+
+    /* DERECHA: arriba hacia abajo */
+    linear-gradient(#ed168c, #ed168c)
+    top right / 3px 0% no-repeat,
+
+    /* ABAJO: derecha hacia izquierda */
+    linear-gradient(#ed168c, #ed168c)
+    bottom right / 0% 3px no-repeat,
+
+    /* IZQUIERDA: se completa al final */
+    linear-gradient(#ed168c, #ed168c)
+    bottom left / 3px 0% no-repeat;
+
+  transition: background-size 0.8s ease;
+}
+
+/* AL PASAR EL MOUSE SE CIERRA TODO EL CUADRO */
+.service-item:hover::before {
+  background-size:
+    100% 3px,
+    3px 100%,
+    100% 3px,
+    3px 100%;
+}
+
+
+.service-item:hover {
+  border-color: #ed168c;
+}
+
+
+
+/* IMÁGENES DE SERVICIOS */
+.service-item img {
+  display: block;
+
+  width: 120px;
+  height: 120px;
+
+  object-fit: contain;
+
+  margin: 0 auto 20px;
+}
+
+/* NOMBRES */
+.service-item h3 {
+  margin: 0;
+
+  font-family: "Montserrat", Arial, sans-serif;
+
+  font-size: 20px;
+  line-height: 1.25;
+  font-weight: 600;
+
+  color: #a82bb6;
+}
+
+/* GALERÍA EN LA PARTE INFERIOR */
+.services-gallery-title {
+  position: absolute;
+
+  left: 50%;
+  bottom: 18px;
+
+  transform: translateX(-50%);
+
+  z-index: 2;
+
+  text-align: center;
+}
+
+.services-gallery-title h2 {
+  margin: 0;
+
+  font-family: "Edwardian Script ITC",
+               "Palace Script MT",
+               "Brush Script MT",
+               cursive;
+
+  font-size: 58px;
+  line-height: 1;
+
+  font-weight: 400;
+
+  color: #a82bb6;
+}
+
+.services-gallery-title p {
+  margin: 10px 0 0;
+
+  font-family: "Montserrat", Arial, sans-serif;
+
+  font-size: 23px;
+  font-weight: 400;
+
+  color: #2d292d;
+
+  white-space: nowrap;
+}
+
+/* BOTÓN FLOTANTE */
+.services-floating {
+  position: absolute;
+
+  right: 25px;
+  bottom: 22px;
+
+  z-index: 3;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  padding: 13px 24px;
+
+  border-radius: 30px;
+
+  color: #ffffff;
+
+  font-family: "Montserrat", Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+
+  text-decoration: none;
+
+  background: linear-gradient(
+    90deg,
+    #a820b7,
+    #ed168c
+  );
+
+  box-shadow: 0 6px 14px rgba(181, 31, 155, 0.25);
+}
+
+.services-floating i {
+  font-size: 20px;
+  line-height: 1;
+}
+
+/* =========================
+   RESPONSIVE - SERVICIOS
+========================= */
+
+@media (max-width: 900px) {
+
+.services-section {
+  min-height: auto;
+  padding: 35px 20px 35px;
+}
+
+  .services-title h2 {
+    font-size: 40px;
+  }
+
+  .services-title p {
+    font-size: 21px;
+  }
+
+  .services-container {
+    width: 100%;
+    margin-top: 30px;
+
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 25px 25px;
+  }
+
+  .service-item {
+    width: 100%;
+  }
+
+  .service-item img {
+    width: 100px;
+    height: 100px;
+  }
+
+  .service-item h3 {
+    font-size: 17px;
+  }
+
+  .services-flowers {
+    width: 240px;
+  }
+
+  .services-gallery-title {
+    bottom: 35px;
+  }
+
+  .services-gallery-title h2 {
+    font-size: 40px;
+  }
+
+  .services-gallery-title p {
+    font-size: 18px;
+  }
+
+  .services-floating {
+    right: 15px;
+    bottom: 20px;
+  }
+}
+
+/* =========================
+   GALERÍA
+========================= */
+
+.gallery-section {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 35px 0 70px;
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #ffffff 18%,
+    #fff1fb 18%,
+    #fdeafa 88%,
+    #ffffff 88%
+  );
+}
+
+/* TÍTULO */
+
+.gallery-title {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.gallery-title h2 {
+  margin: 0;
+
+  color: #a82bb6;
+
+  font-family: "Edwardian Script ITC",
+               "Palace Script MT",
+               "Brush Script MT",
+               cursive;
+
+  font-size: 58px;
+  line-height: 1;
+  font-weight: 400;
+}
+
+.gallery-title p {
+  margin: 10px 0 0;
+
+  color: #2d292d;
+
+  font-family: "Montserrat", Arial, sans-serif;
+  font-size: 24px;
+  font-weight: 400;
+}
+
+/* CONTENEDOR DE FOTOS */
+
+.gallery-container {
+  width: calc(100% - 330px);
+  max-width: 1200px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+/* FOTOS */
+
+.gallery-container img {
+  width: 100%;
+  height: 285px;
+
+  display: block;
+
+  object-fit: cover;
+
+  border-radius: 13px;
+
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+}
+
+/* Centrar la última foto cuando se muestran las 13 */
+.gallery-container img:last-child:nth-child(4n + 1) {
+  grid-column: 2 / span 2;
+  width: calc(50% - 9px);
+  justify-self: center;
+}
+
+
+
+/* BOTÓN VER MÁS */
+
+.gallery-button {
+  display: block;
+
+  min-width: 255px;
+  margin: 38px auto 0;
+  padding: 12px 30px;
+
+  border: none;
+  border-radius: 25px;
+
+  color: #ffffff;
+
+  font-family: "Montserrat", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  background: linear-gradient(
+    90deg,
+    #a820b7,
+    #ed168c
+  );
+
+  box-shadow: 0 6px 14px rgba(181, 31, 155, 0.22);
+}
+
+
+/* =========================
+   RESPONSIVE - GALERÍA
+========================= */
+
+@media (max-width: 900px) {
+
+  .gallery-section {
+    padding: 40px 20px 70px;
+  }
+
+  .gallery-title h2 {
+    font-size: 44px;
+  }
+
+  .gallery-title p {
+    font-size: 20px;
+  }
+
+  .gallery-container {
+    width: 100%;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .gallery-container img {
+    height: 230px;
+  }
+}
+
+@media (max-width: 550px) {
+
+  .gallery-container {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-container img {
+    height: auto;
+  }
+}
+
+.gallery-floating {
+  position: fixed;
+  right: 32px;
+  bottom: 25px;
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 14px 25px;
+  border-radius: 30px;
+
+  background: linear-gradient(90deg, #bd20bd, #ed1684);
+  color: white;
+  text-decoration: none;
+  font-weight: 700;
+
+  box-shadow: 0 6px 18px rgba(190, 32, 190, 0.3);
+}
+
+.gallery-floating i {
+  font-size: 20px;
+  color: white;
+}
+
+.global-floating {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 14px 25px;
+  border-radius: 30px;
+
+  background: linear-gradient(90deg, #bd1bc1, #f20b83);
+  color: white;
+  text-decoration: none;
+  font-weight: 700;
+
+  box-shadow: 0 6px 18px rgba(211, 20, 160, 0.30);
+}
+
+.global-floating i {
+  font-size: 18px;
+  color: white;
+}
+
+.global-floating span {
+  color: white;
+}
+
+/* =========================
+   FOOTER / CONTACTO
+========================= */
+
+.footer-section {
+  width: 100%;
+  background: linear-gradient(90deg, #fdf1fc 0%, #fff1f5 100%);
+  box-sizing: border-box;
+  padding: 45px 0 0;
+}
+
+.footer-content {
+  width: calc(100% - 300px);
+  max-width: 1200px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: 1fr 1.6fr 1fr 1fr;
+  align-items: start;
+  gap: 45px;
+}
+
+/* LOGO */
+
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.footer-brand img {
+  width: 110px;
+  height: 110px;
+  object-fit: contain;
+  display: block;
+}
+
+/* REDES SOCIALES */
+
+.footer-social {
+  margin-top: 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+
+  color: #b42ca5;
+  font-size: 27px;
+  font-weight: 600;
+}
+
+/* INFORMACIÓN */
+
+.footer-info {
+  text-align: center;
+}
+
+.footer-info h3 {
+  position: relative;
+
+  margin: 0 0 24px;
+
+  color: #a82bb6;
+
+  font-family: "Montserrat", Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1;
+  font-weight: 700;
+  font-style: normal;
+}
+
+.footer-info h3::after {
+  content: "";
+  position: absolute;
+
+  left: 50%;
+  bottom: -10px;
+
+  width: 38px;
+  height: 2px;
+
+  transform: translateX(-50%);
+
+  background: #c03eb6;
+}
+
+.footer-info p {
+  margin: 0 0 8px;
+
+  color: #333333;
+
+  font-family: "Montserrat", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+  font-weight: 400;
+}
+
+/* DERECHOS RESERVADOS */
+
+.footer-bottom {
+  width: calc(100% - 300px);
+  max-width: 1200px;
+
+margin: 35px auto 0;
+  padding: 20px 0;
+
+ border-top: 1px solid #a82bb6;
+
+  text-align: center;
+
+  color: #555555;
+
+  font-family: "Montserrat", Arial, sans-serif;
+  font-size: 13px;
+}
+
+
+/* =========================
+   RESPONSIVE - FOOTER
+========================= */
+
+@media (max-width: 900px) {
+
+  .footer-section {
+    padding-top: 45px;
+  }
+
+  .footer-content {
+    width: calc(100% - 40px);
+
+    grid-template-columns: 1fr 1fr;
+    gap: 45px 25px;
+  }
+
+  .footer-bottom {
+    width: calc(100% - 40px);
+  }
+}
+
+@media (max-width: 550px) {
+
+  .footer-content {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-info h3 {
+    font-size: 30px;
+  }
+}
+
+.footer-social a {
+  color: #b42ca5;
+  text-decoration: none;
+  font-size: 25px;
+  line-height: 1;
+}
+
+.footer-social i {
+  display: block;
+}
+
+/* BOTÓN FLOTANTE EN CELULAR */
+@media (max-width: 600px) {
+  .global-floating {
+    right: 12px;
+    bottom: 15px;
+    padding: 10px 16px;
+    gap: 6px;
+    font-size: 13px;
+  }
+
+  .global-floating i {
+    font-size: 15px;
+  }
+}
+
+/* MENÚ EN CELULARES PEQUEÑOS */
+@media (max-width: 380px) {
+  .header-nav {
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+
+  .header-nav a {
+    font-size: 13px;
+    white-space: nowrap;
+  }
+}
+
+/* =========================================
+   TESTIMONIOS DE CLIENTAS
+========================================= */
+
+.testimonials-section {
+  width: 100%;
+  padding: 70px 30px;
+  box-sizing: border-box;
+  background: #fff8fc;
+  font-family: "Montserrat", Arial, sans-serif;
+}
+
+.testimonials-section h2 {
+  margin: 0 0 45px;
+  text-align: center;
+  color: #a82bb6;
+  font-family: "Montserrat", Arial, sans-serif;
+  font-size: 32px;
+  font-weight: 600;
+}
+
+.testimonials-container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.testimonial-card {
+  background: #ffffff;
+  padding: 22px;
+  border-radius: 14px;
+  box-sizing: border-box;
+
+  box-shadow: 0 5px 18px rgba(168, 43, 182, 0.12);
+}
+
+/* FOTO PEQUEÑA Y REDONDA */
+.testimonial-photo {
+  width: 65px !important;
+  height: 65px !important;
+  min-width: 65px;
+  max-width: 65px;
+
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+
+  margin-bottom: 14px;
+
+  border: 3px solid #f1b5dd;
+}
+
+/* NOMBRE */
+.testimonial-content h3 {
+  margin: 0 0 5px;
+
+  font-family: "Montserrat", Arial, sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+
+  color: #a82bb6;
+}
+
+/* ESTRELLAS */
+.testimonial-stars {
+  margin-bottom: 10px;
+
+  color: #f2c94c;
+  font-size: 17px;
+  letter-spacing: 2px;
+}
+
+/* COMENTARIO */
+.testimonial-content p {
+  margin: 0;
+
+  font-family: "Montserrat", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.6;
+
+  color: #444444;
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+  .testimonials-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* CELULAR */
+@media (max-width: 600px) {
+  .testimonials-section {
+    padding: 55px 20px;
+  }
+
+  .testimonials-section h2 {
+    font-size: 27px;
+    margin-bottom: 30px;
+  }
+
+  .testimonials-container {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .testimonial-card {
+    padding: 18px;
+  }
+
+  .testimonial-photo {
+    width: 58px !important;
+    height: 58px !important;
+    min-width: 58px;
+    max-width: 58px;
+  }
+}
+
+/* =========================
+   HEADER RESPONSIVE CELULAR
+========================= */
+
+@media (max-width: 600px) {
+
+  .header-container {
+    padding: 15px 12px;
+    gap: 15px;
+  }
+
+  .header-brand {
+    justify-content: center;
+  }
+
+  .header-nav {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    padding: 0 8px;
+box-sizing: border-box;
+  }
+
+  .header-nav a {
+    font-size: 13px;
+    white-space: nowrap;
+    padding-bottom: 6px;
+  }
+}
+
+/* BOTÓN FLOTANTE EN CELULAR */
+@media (max-width: 600px) {
+  .global-floating {
+    right: 12px;
+    bottom: 12px;
+    padding: 10px 15px;
+    gap: 5px;
+    font-size: 12px;
+    border-radius: 25px;
+  }
+
+  .global-floating i {
+    font-size: 14px;
+  }
+}
+
+/* GALERÍA EN CELULAR */
+@media (max-width: 600px) {
+  .gallery-container {
+    width: calc(100% - 40px);
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .gallery-container img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 12px;
+  }
+
+  .gallery-container img:last-child:nth-child(4n + 1) {
+    grid-column: auto;
+    width: 100%;
+  }
+}
+
+/* TESTIMONIOS EN CELULAR */
+@media (max-width: 600px) {
+  .testimonials-section {
+    padding: 50px 20px;
+  }
+
+  .testimonials-section h2 {
+    font-size: 27px;
+    margin-bottom: 32px;
+  }
+
+  .testimonials-container {
+    width: 100%;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .testimonial-card {
+    width: 100%;
+    padding: 18px;
+  }
+}
+
+/* FOOTER EN CELULAR */
+@media (max-width: 600px) {
+  .footer-section {
+    padding: 35px 0 0;
+  }
+
+  .footer-content {
+    width: calc(100% - 40px);
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .footer-bottom {
+    width: calc(100% - 40px);
+    margin-top: 30px;
+    padding: 18px 0 70px;
+  }
+}
+
+/* NUESTRA HISTORIA EN CELULAR */
+@media (max-width: 600px) {
+  .about-card {
+    width: calc(100% - 40px);
+    min-height: auto;
+    flex-direction: column;
+    border-radius: 25px;
+  }
+
+  .about-image {
+    width: 100%;
+    padding: 15px;
+  }
+
+  .about-image img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 22px;
+  }
+
+  .about-text {
+    width: 100%;
+    padding: 20px 30px 28px;
+  }
+}
+
+/* HERO EN CELULAR */
+@media (max-width: 600px) {
+
+  .hero-section {
+    height: auto;
+    flex-direction: column;
+
+    .global-floating {
+  right: 8px;
+  bottom: 8px;
+  padding: 8px 12px;
+  font-size: 11px;
+  border-radius: 22px;
+}
+
+.global-floating i {
+  font-size: 13px;
+}
+  }
+
+  .hero-image {
+    width: 100%;
+    height: 240px;
+    padding-top: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+  }
+
+  .hero-image img {
+    width: 100%;
+    height: 240px;
+    object-fit: contain;
+    object-position: center bottom;
+  }
+
+  .hero-content {
+    width: 100%;
+    height: auto;
+    padding: 15px 28px 60px;
+  }
+
+  .hero-content h1 {
+    font-size: 38px;
+    line-height: 1.15;
+  }
+
+  .hero-content p {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .hero-agenda {
+    font-size: 15px !important;
+  }
+}
