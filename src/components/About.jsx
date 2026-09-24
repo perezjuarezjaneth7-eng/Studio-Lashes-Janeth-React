@@ -1,3 +1,7 @@
+// En esta sección presento un poco sobre Janeth y la historia del negocio.
+// Incluye una fotografía y una breve explicación sobre su trabajo,
+// experiencia y los servicios de belleza que realiza.
+
 import janethImg from '../assets/janeth-img.png'
 import fondoPag1 from '../assets/fondo-pag1.svg'
 

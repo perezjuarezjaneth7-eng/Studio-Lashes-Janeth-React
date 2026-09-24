@@ -1,3 +1,8 @@
+// Esta es la parte final de la página en HTML.
+// Aquí muestro información importante del negocio como la ubicación,
+// horarios de atención, teléfono de contacto y accesos a redes sociales.
+
+
 import logo from '../assets/logo.png'
 
 function Footer() {

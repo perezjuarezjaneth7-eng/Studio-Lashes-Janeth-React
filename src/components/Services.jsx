@@ -1,3 +1,7 @@
+// En esta parte muestro los principales servicios que ofrece el negocio.
+// Cada servicio tiene una imagen y su nombre, como extensiones de pestañas,
+// maquillaje profesional, laminado y depilación de cejas.
+
 import extensionImg from '../assets/extension.png'
 import maquillajeImg from '../assets/maquillaje.png'
 import laminadoImg from '../assets/Laminado.png'

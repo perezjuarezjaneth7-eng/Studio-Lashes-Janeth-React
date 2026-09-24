@@ -1,3 +1,9 @@
+/* En este archivo se encuentran los estilos principales de la página.
+   Aquí controlo la apariencia, tamaños, espacios y posición de las secciones.
+   También contiene ajustes para que la página se adapte a diferentes
+   tamaños de pantalla. */
+
+
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500&display=swap');
 
 /* =========================

@@ -1,3 +1,8 @@
+// Aquí muestro una galería con algunos de los trabajos realizados.
+// Utilizo useState para controlar cuántas fotografías se muestran.
+// Al presionar "VER MÁS" aparecen las demás fotos y con "VER MENOS"
+// la galería regresa a su estado inicial.S
+
 import { useState } from 'react'
 import foto1 from '../assets/foto1.png'
 import foto2 from '../assets/foto2.png'

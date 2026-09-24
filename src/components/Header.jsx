@@ -1,3 +1,7 @@
+// Esta parte corresponde al encabezado de la página de la pagina HTML.
+// Aquí se encuentra el logo y el menú de navegación que permite ir
+// a las diferentes secciones como Inicio, Nosotros, Servicios, Galería y Contacto.
+
 import logo from '../assets/logo.png'
 
 function Header() {

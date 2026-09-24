@@ -1,1 +1,5 @@
+/* En este archivo manejo los estilos generales del proyecto
+   y también se realiza la carga de Tailwind CSS para utilizarlo
+   dentro de la aplicación. */
+
 @import "tailwindcss";

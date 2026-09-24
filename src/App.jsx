@@ -1,3 +1,8 @@
+// Este archivo reúne los diferentes componentes de mi proyecto.
+// Aquí organizo el orden en que aparecen las secciones para formar
+// la página completa y también se encuentra el botón flotante para agendar.
+
+
 import Footer from './components/Footer'
 import './App.css'
 import Header from './components/Header'

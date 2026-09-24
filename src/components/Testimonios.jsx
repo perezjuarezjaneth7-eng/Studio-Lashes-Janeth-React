@@ -1,5 +1,8 @@
+// Esta sección muestra las opiniones de las clientas.
+// Utilizo useEffect para cargar los datos y fetch para hacer una petición
+// a una API pública. Después guardo la información con useState
+// y la muestro en las tarjetas de testimonios.
 import { useEffect, useState } from 'react'
-
 import anaImg from '../assets/cliente-ana.png'
 import monicaImg from '../assets/cliente-monica.png'
 import mariaImg from '../assets/cliente-maria.png'
