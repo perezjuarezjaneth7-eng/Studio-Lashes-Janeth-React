@@ -1,0 +1,30 @@
+/* ============================================================
+   firebaseConfig.js — Configuracion de Firebase
+   Conecta la app con la base de datos en la nube (Firestore)
+   y el sistema de autenticacion (Auth)
+   ============================================================ */
+
+/* Objeto con las credenciales del proyecto de Firebase */
+const firebaseConfig = {
+  apiKey:            "AIzaSyDawsMXg79bOaG9j5zmtj1OxImkbrpan8I",
+  authDomain:        "studio-lashes-janeth.firebaseapp.com",
+  projectId:         "studio-lashes-janeth",
+  storageBucket:     "studio-lashes-janeth.firebasestorage.app",
+  messagingSenderId: "65743484439",
+  appId:             "1:65743484439:web:7a75055943d4c968994e52"
+};
+
+/* Inicializa la app de Firebase con la configuracion de arriba */
+firebase.initializeApp(firebaseConfig);
+
+/* Crea la referencia a la base de datos Firestore para usarla en todo el proyecto */
+const db = firebase.firestore();
+
+/* Cuando el DOM este listo, carga los servicios si la funcion existe
+   (solo se llama en index.html, no en admin.html) */
+document.addEventListener("DOMContentLoaded", async () => {
+  if (typeof cargarServicios === "function") {
+    await cargarServicios();
+  }
+  console.log("✅ App lista");
+});

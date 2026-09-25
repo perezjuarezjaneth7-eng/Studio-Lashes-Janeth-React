@@ -5,7 +5,7 @@
 
 import hero from '../assets/modelo-img.png'
 
-function Hero() {
+function Hero({ abrirAsistente }) {
   return (
     <section id="inicio" className="hero-section">
 
@@ -34,10 +34,14 @@ function Hero() {
 
       </div>
 
-<a href="#contacto" className="hero-floating">
+<button
+  type="button"
+  className="hero-floating"
+  onClick={abrirAsistente}
+>
   <i className="bx bxl-whatsapp"></i>
   <span>Agenda tu cita</span>
-</a>
+</button>
 
     </section>
   )

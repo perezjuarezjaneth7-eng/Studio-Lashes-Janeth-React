@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Admin — Studio Lashes Janeth</title>
+  <!-- Iconos Boxicons para los botones e iconos del panel -->
+  <link href="https://unpkg.com/boxicons@2.0.9/css/boxicons.min.css" rel="stylesheet">
+  <!-- Hoja de estilos principal del proyecto -->
+  <link rel="stylesheet" href="assests/css/style.css">
+  <style>
+    /* Variables de color del tema morado/rosa del salon */
+    :root { --morado: #9C27B0; --rosa: #E91E8C; --claro: #f9f0fc; }
+
+    /* Estilos base del body */
+    body { font-family: 'Segoe UI', sans-serif; background: var(--claro); margin: 0; }
+
+    /* ── PANEL DE LOGIN ── */
+    #loginPanel {
+      display: flex; flex-direction: column; align-items: center;
+      justify-content: center; min-height: 100vh; gap: 1rem;
+    }
+
+    /* Tarjeta blanca del formulario de login */
+    #loginPanel .card {
+      background: white; padding: 2rem 2.5rem; border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(156,39,176,0.15); width: 100%; max-width: 380px;
+    }
+
+    /* Titulo del login */
+    #loginPanel h2 { color: var(--morado); text-align: center; margin-bottom: 1.5rem; }
+
+    /* Campos de texto del formulario */
+    #loginPanel input[type="email"],
+    #loginPanel input[type="password"],
+    #loginPanel input[type="text"] {
+      width: 100%; padding: .75rem 1rem; margin-bottom: 1rem;
+      border: 2px solid #e0c9f0; border-radius: 10px; font-size: 1rem;
+      box-sizing: border-box;
+    }
+    #loginPanel input:focus { outline: none; border-color: var(--morado); }
+
+    /* Boton principal de entrar */
+    #loginPanel .btn-entrar {
+      width: 100%; padding: .85rem; background: var(--rosa); color: white;
+      border: none; border-radius: 10px; font-size: 1rem; font-weight: bold;
+      cursor: pointer;
+    }
+    #loginPanel .btn-entrar:hover { background: var(--morado); }
+
+    /* Mensaje de error debajo del formulario */
+    #loginError {
+      color: #e53935; text-align: center; font-size: .9rem;
+      min-height: 1.2rem; margin-bottom: .5rem;
+    }
+
+    /* ── CONTENEDOR DEL CAMPO CONTRASEÑA CON BOTON OJO ── */
+    .campo-password {
+      position: relative;
+      margin-bottom: 1rem;
+    }
+
+    /* El input de contrasena ocupa todo el ancho dentro del contenedor */
+    .campo-password input {
+      width: 100%;
+      padding-right: 3rem !important; /* Espacio para el boton del ojo */
+      margin-bottom: 0 !important;
+    }
+
+    /* Boton para mostrar/ocultar la contrasena (el ojo) */
+    .btn-toggle-pass {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #9C27B0;
+      font-size: 1.3rem;
+      padding: 0;
+      line-height: 1;
+    }
+    .btn-toggle-pass:hover { color: var(--rosa); }
+
+    /* ── PANEL ADMIN ── */
+    #adminPanel { display: none; }
+
+    /* Encabezado del panel admin con gradiente */
+    .admin-header {
+      background: linear-gradient(135deg, var(--morado), var(--rosa));
+      color: white; padding: 1rem 2rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .admin-header h1 { margin: 0; font-size: 1.3rem; }
+    .admin-header button {
+      background: white; color: var(--morado); border: none;
+      padding: .5rem 1rem; border-radius: 8px; cursor: pointer; font-weight: bold;
+    }
+
+    /* Cuerpo principal del panel */
+    .admin-body { padding: 2rem; max-width: 900px; margin: 0 auto; }
+
+    /* Fila de filtros de busqueda */
+    .filtros { display: flex; gap: 1rem; margin-bottom: 0.75rem; flex-wrap: wrap; }
+    .filtros input[type="date"],
+    .filtros input[type="text"] {
+      padding: .6rem 1rem; border: 2px solid #e0c9f0;
+      border-radius: 10px; font-size: 1rem;
+    }
+    .filtros button {
+      padding: .6rem 1.2rem; background: var(--morado); color: white;
+      border: none; border-radius: 10px; cursor: pointer; font-weight: bold;
+    }
+
+    /* ── TABLA DE CITAS ── */
+    .tabla-citas {
+      width: 100%; border-collapse: collapse; background: white;
+      border-radius: 12px; overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    }
+    .tabla-citas th {
+      background: var(--morado); color: white;
+      padding: .8rem 1rem; text-align: left; font-size: .9rem;
+    }
+    .tabla-citas td {
+      padding: .8rem 1rem; border-bottom: 1px solid #f0e0f8;
+      font-size: .9rem; max-width: 150px;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .tabla-citas td:last-child { max-width: none; white-space: nowrap; overflow: visible; }
+    .tabla-citas tr:last-child td { border-bottom: none; }
+    .tabla-citas tr:hover td { background: #fdf4ff; }
+
+    /* Etiquetas de estado de cada cita */
+    .badge { padding: .3rem .7rem; border-radius: 20px; font-size: .8rem; font-weight: bold; }
+    .badge.pendiente  { background: #fff3cd; color: #856404; }
+    .badge.modificada { background: #cce5ff; color: #004085; }
+    .badge.completada { background: #d4edda; color: #155724; }
+
+    /* Botones de accion en cada fila de la tabla */
+    .btn-modificar {
+      background: var(--rosa); color: white; border: none;
+      padding: .4rem .8rem; border-radius: 8px; cursor: pointer; font-size: .85rem;
+    }
+    .btn-modificar:hover { background: var(--morado); }
+    .btn-eliminar {
+      background: #e53935; color: white; border: none;
+      padding: .4rem .8rem; border-radius: 8px; cursor: pointer;
+      font-size: .85rem; margin-left: 6px;
+    }
+    .btn-eliminar:hover { background: #b71c1c; }
+
+    /* Mensaje cuando no hay citas para mostrar */
+    #sinCitas { text-align: center; color: #999; padding: 2rem; display: none; }
+
+    /* ── MODAL DE MODIFICAR CITA ── */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,0.5); z-index: 1000;
+      justify-content: center; align-items: center;
+    }
+    .modal-overlay.activo { display: flex; }
+    .modal-box {
+      background: white; border-radius: 16px; padding: 2rem;
+      width: 90%; max-width: 460px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.2); max-height: 90vh; overflow-y: auto;
+    }
+    .modal-box h3 { color: var(--morado); margin-top: 0; }
+    .modal-box p  { color: #555; font-size: .95rem; }
+    .modal-box input[type="date"] {
+      width: 100%; padding: .75rem; border: 2px solid #e0c9f0;
+      border-radius: 10px; font-size: 1rem; box-sizing: border-box; margin-bottom: 1rem;
+    }
+    .modal-btns { display: flex; gap: 1rem; margin-top: 1rem; }
+    .modal-btns button {
+      flex: 1; padding: .75rem; border: none; border-radius: 10px;
+      font-size: 1rem; font-weight: bold; cursor: pointer;
+    }
+    .btn-guardar  { background: var(--rosa); color: white; }
+    .btn-cancelar { background: #eee; color: #555; }
+    .btn-guardar:hover  { background: var(--morado); }
+    .btn-cancelar:hover { background: #ddd; }
+
+    /* Grilla de botones de horarios disponibles en el modal */
+    .horarios-grid { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+    .horarios-grid button {
+      padding: .5rem .9rem; border: 2px solid #e0c9f0; border-radius: 8px;
+      background: white; cursor: pointer; font-size: .9rem;
+      font-weight: bold; color: var(--morado);
+    }
+    .horarios-grid button:hover,
+    .horarios-grid button.seleccionado { background: var(--morado); color: white; border-color: var(--morado); }
+
+    /* Texto de carga mientras consulta horarios */
+    #cargandoHorarios { color: #999; font-size: .9rem; margin-bottom: .5rem; display: none; }
+
+    /* ── MODAL DE CONFIRMACION PERSONALIZADO ── */
+    #modalConfirm {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,0.5); z-index: 2000;
+      justify-content: center; align-items: center;
+    }
+    #modalConfirm .confirm-box {
+      background: white; border-radius: 16px; padding: 2rem;
+      width: 90%; max-width: 360px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.2); text-align: center;
+    }
+    #modalConfirm .confirm-box h3  { color: var(--morado); margin-top: 0; font-size: 1.1rem; }
+    #modalConfirm .confirm-box p   { color: #555; font-size: .95rem; margin-bottom: 1.5rem; }
+    #modalConfirm .confirm-btns    { display: flex; gap: 1rem; justify-content: center; }
+    #modalConfirm .confirm-btns button {
+      flex: 1; padding: .75rem; border: none; border-radius: 10px;
+      font-size: 1rem; font-weight: bold; cursor: pointer;
+    }
+    #modalConfirm .btn-si { background: var(--rosa); color: white; }
+    #modalConfirm .btn-si:hover { background: var(--morado); }
+    #modalConfirm .btn-no { background: #eee; color: #555; }
+    #modalConfirm .btn-no:hover { background: #ddd; }
+
+    /* ── RESPONSIVE CELULAR ── */
+    @media (max-width: 700px) {
+      .admin-body { padding: 1rem; }
+      .filtros { flex-direction: column; }
+      .filtros input, .filtros button { width: 100%; box-sizing: border-box; }
+      /* En celular la tabla se convierte en tarjetas apiladas */
+      .tabla-citas thead { display: none; }
+      .tabla-citas, .tabla-citas tbody, .tabla-citas tr, .tabla-citas td { display: block; width: 100%; }
+      .tabla-citas tr {
+        background: white; border-radius: 12px; margin-bottom: 1rem;
+        padding: .75rem 1rem; box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      }
+      .tabla-citas td {
+        max-width: 100%; white-space: normal; overflow: visible;
+        text-overflow: clip; padding: .3rem 0; border: none; font-size: .9rem;
+      }
+      /* Muestra la etiqueta de la columna antes del valor en celular */
+      .tabla-citas td::before {
+        content: attr(data-label);
+        font-weight: bold; color: var(--morado);
+        margin-right: .5rem; font-size: .8rem; text-transform: uppercase;
+      }
+      .tabla-citas td:last-child { margin-top: .5rem; }
+      .btn-modificar, .btn-eliminar { padding: .5rem 1rem; font-size: .9rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============ PANTALLA DE LOGIN ============ -->
+  <div id="loginPanel">
+    <div class="card">
+      <h2>💖 Panel Administrador</h2>
+      <p style="text-align:center;color:#888;margin-top:-1rem;margin-bottom:1.5rem;">
+        Studio Lashes Janeth
+      </p>
+
+      <!-- Campo de correo electronico -->
+      <input type="email" id="correoInput" placeholder="Correo electrónico">
+
+      <!-- Campo de contrasena con boton para mostrar/ocultar -->
+      <div class="campo-password">
+        <input type="password" id="contrasenaInput" placeholder="Contraseña">
+        <!-- Boton ojo: alterna entre mostrar y ocultar la contrasena -->
+        <button type="button" class="btn-toggle-pass" onclick="togglePassword()"
+                title="Mostrar/ocultar contraseña" id="btnOjo">
+          <i class="bx bx-show" id="iconoOjo"></i>
+        </button>
+      </div>
+
+      <!-- Aqui se muestran los mensajes de error del login -->
+      <div id="loginError"></div><br>
+
+      <!-- Boton para iniciar sesion -->
+      <button class="btn-entrar" onclick="login()">
+        <i class="bx bx-log-in"></i> Entrar
+      </button>
+    </div>
+  </div>
+
+  <!-- ============ PANEL PRINCIPAL DEL ADMINISTRADOR ============ -->
+  <div id="adminPanel">
+
+    <!-- Encabezado con titulo y boton de cerrar sesion -->
+    <div class="admin-header">
+      <h1>💅 Studio Lashes Janeth — Panel de Citas</h1>
+      <button onclick="cerrarSesion()">
+        <i class="bx bx-log-out"></i> Salir
+      </button>
+    </div>
+
+    <div class="admin-body">
+
+      <!-- Filtro por fecha y boton para ver todas las citas -->
+      <div class="filtros">
+        <input type="date" id="filtroFecha" onchange="cargarCitas()">
+        <button id="btnVerTodas" onclick="toggleVerTodas()" style="background:#666;">
+          Ver todas
+        </button>
+      </div>
+
+      <!-- Busqueda por nombre o telefono del cliente -->
+      <div class="filtros" style="margin-top:0;">
+        <input type="text" id="buscarNombre"   placeholder="Nombre del cliente">
+        <input type="text" id="buscarTelefono" placeholder="Teléfono">
+        <button onclick="buscarPorDatos()">🔍 Buscar citas</button>
+      </div>
+
+      <!-- Mensaje cuando no hay citas que mostrar -->
+      <div id="sinCitas" style="display:none;">No hay citas para esta fecha.</div>
+
+      <!-- Tabla de citas con columnas de informacion -->
+      <table class="tabla-citas" id="tablaCitas">
+        <thead>
+          <tr>
+            <th>Cliente</th>
+            <th>Teléfono</th>
+            <th>Servicio</th>
+            <th>Efecto</th>
+            <th>Fecha</th>
+            <th>Hora</th>
+            <th>Estado</th>
+            <th>Acción</th>
+          </tr>
+        </thead>
+        <tbody id="cuerpoTabla"></tbody>
+      </table>
+
+    </div>
+  </div>
+
+  <!-- ============ MODAL PARA MODIFICAR UNA CITA ============ -->
+  <div class="modal-overlay" id="modalModificar">
+    <div class="modal-box">
+      <h3>📅 Modificar cita</h3>
+      <!-- Muestra el resumen de la cita que se va a modificar -->
+      <p id="resumenCita"></p>
+      <label style="font-weight:bold;color:var(--morado);font-size:.9rem;">Nueva fecha:</label>
+      <!-- Al cambiar la fecha se recargan los horarios disponibles automaticamente -->
+      <input type="date" id="nuevaFechaInput" onchange="cargarHorariosModal()">
+      <label style="font-weight:bold;color:var(--morado);font-size:.9rem;display:block;margin:.5rem 0;">
+        Nueva hora:
+      </label>
+      <!-- Indicador de carga mientras consulta Firebase -->
+      <div id="cargandoHorarios">Consultando horarios disponibles... ⏳</div>
+      <!-- Aqui se renderizan los botones de horas disponibles -->
+      <div class="horarios-grid" id="horariosGrid"></div>
+      <!-- Campo oculto que guarda la hora seleccionada en la grilla -->
+      <input type="hidden" id="nuevaHoraInput">
+      <div class="modal-btns">
+        <button class="btn-cancelar" onclick="cerrarModal()">Cancelar</button>
+        <button class="btn-guardar"  onclick="guardarModificacion()">Guardar cambio</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ MODAL DE CONFIRMACION REUTILIZABLE ============ -->
+  <!-- Reemplaza al alert() del navegador para tener un diseno consistente -->
+  <div id="modalConfirm">
+    <div class="confirm-box">
+      <h3 id="confirmTitulo">⚠️ Confirmar acción</h3>
+      <p id="confirmMensaje"></p>
+      <div class="confirm-btns">
+        <button class="btn-no" onclick="cerrarConfirm(false)">Cancelar</button>
+        <button class="btn-si" onclick="cerrarConfirm(true)">Aceptar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ FIREBASE SDK — librerias de Google ============ -->
+  <!-- Se cargan antes que el codigo propio para que firebase este disponible -->
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+
+  <!-- Archivos JS propios del proyecto (orden importante) -->
+  <script src="assests/js/firebaseConfig.js"></script>
+  <script src="assests/js/horarios.js"></script>
+  <script src="assests/js/validaciones.js"></script>
+  <script src="assests/js/citasDAO.js"></script>
+  <script src="assests/js/authAdmin.js"></script>
+
+  <script>
+    /* ── VARIABLES GLOBALES DEL PANEL ADMIN ────────────────── */
+    let citaSeleccionada     = null;   /* Guarda el ID de la cita que se esta editando */
+    let servicioSeleccionado = "";     /* Guarda el servicio de la cita en edicion */
+    let viendoTodas          = false;  /* true si se muestran todas las citas, false si solo el dia */
+    let _confirmResolve      = null;   /* Resuelve la promesa del modal de confirmacion */
+
+    /* ── TOGGLE DE CONTRASENA (mostrar/ocultar) ─────────────── */
+
+    /* Alterna el tipo del input entre "password" (oculta) y "text" (visible)
+       y cambia el icono del ojo para reflejar el estado actual */
+    function togglePassword() {
+      const input  = document.getElementById("contrasenaInput");
+      const icono  = document.getElementById("iconoOjo");
+
+      if (input.type === "password") {
+        /* Muestra la contrasena y cambia el icono a "ojo tachado" */
+        input.type   = "text";
+        icono.className = "bx bx-hide";
+      } else {
+        /* Oculta la contrasena y vuelve al icono de "ojo abierto" */
+        input.type   = "password";
+        icono.className = "bx bx-show";
+      }
+    }
+
+    /* ── FUNCIONES DE FECHA ─────────────────────────────────── */
+
+    /* Devuelve la fecha de hoy en formato "YYYY-MM-DD" usando la hora local
+       (evita el problema de zona horaria de toISOString) */
+    function obtenerHoyLocal() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+    }
+
+    /* ── LOGICA DE ESTADO DE CITAS ──────────────────────────── */
+
+    /* Calcula el estado visual de una cita:
+       Si la cita ya paso (fecha+hora+duracion < ahora), la marca como "completada"
+       aunque en Firebase siga como "pendiente" o "modificada" */
+    function calcularEstado(c) {
+      if (c.estado === "completada") return "completada";
+      if ((c.estado === "pendiente" || c.estado === "modificada") && c.fecha && c.hora) {
+        const duracion = (DURACIONES && DURACIONES[c.servicio]) || 60;
+        const fin = new Date(c.fecha + "T" + c.hora + ":00");
+        fin.setMinutes(fin.getMinutes() + duracion);
+        if (new Date() >= fin) return "completada";
+      }
+      return c.estado;
+    }
+
+    /* Actualiza masivamente en Firebase las citas cuya hora ya paso
+       Las marca como "completada" usando un batch para eficiencia */
+    async function marcarCitasCompletadas() {
+      try {
+        const snap = await db.collection("citas")
+          .where("estado", "in", ["pendiente", "modificada"]).get();
+        const batch = db.batch();
+        let n = 0;
+        snap.forEach(doc => {
+          if (calcularEstado(doc.data()) === "completada") {
+            batch.update(doc.ref, { estado: "completada" });
+            n++;
+          }
+        });
+        if (n > 0) await batch.commit();
+        console.log(`✅ ${n} citas marcadas como completadas`);
+      } catch(e) {
+        console.error("Error en marcarCitasCompletadas:", e);
+      }
+    }
+
+    /* Oculta el login y muestra el panel de administracion */
+    function mostrarPanel() {
+      document.getElementById("loginPanel").style.display = "none";
+      document.getElementById("adminPanel").style.display = "block";
+    }
+
+    /* ── MODAL DE CONFIRMACION PERSONALIZADO ────────────────── */
+
+    /* Muestra el modal de confirmacion con titulo y mensaje personalizados
+       Retorna una promesa que resuelve true (aceptar) o false (cancelar) */
+    function mostrarConfirm(titulo, mensaje) {
+      document.getElementById("confirmTitulo").textContent  = titulo;
+      document.getElementById("confirmMensaje").textContent = mensaje;
+      document.getElementById("modalConfirm").style.display = "flex";
+      return new Promise(resolve => { _confirmResolve = resolve; });
+    }
+
+    /* Cierra el modal de confirmacion y resuelve la promesa con el resultado */
+    function cerrarConfirm(resultado) {
+      document.getElementById("modalConfirm").style.display = "none";
+      if (_confirmResolve) { _confirmResolve(resultado); _confirmResolve = null; }
+    }
+
+    /* ── FUNCION DE LOGIN ───────────────────────────────────── */
+
+    /* Lee el correo y contrasena del formulario, llama a Firebase Auth
+       y muestra el error especifico si las credenciales son incorrectas */
+    async function login() {
+      const correo     = document.getElementById("correoInput").value.trim();
+      const contrasena = document.getElementById("contrasenaInput").value;
+
+      /* Limpia cualquier error anterior antes de intentar */
+      document.getElementById("loginError").textContent = "";
+
+      /* Validaciones basicas antes de llamar a Firebase */
+      if (!correo) {
+        document.getElementById("loginError").textContent = "⚠️ Escribe tu correo electrónico";
+        return;
+      }
+      if (!contrasena) {
+        document.getElementById("loginError").textContent = "⚠️ Escribe tu contraseña";
+        return;
+      }
+
+      /* Llama a authAdmin.js para autenticar con Firebase */
+      const resultado = await iniciarSesion(correo, contrasena);
+      if (!resultado.ok) {
+        /* Muestra el mensaje de error traducido al espanol */
+        document.getElementById("loginError").textContent = resultado.mensaje;
+      }
+    }
+
+    /* ── LISTENER DE AUTENTICACION ──────────────────────────── */
+
+    /* Escucha cambios en la sesion de Firebase Auth:
+       Si hay usuario logueado: muestra el panel y carga las citas
+       Si no hay sesion: muestra la pantalla de login */
+    firebase.auth().onAuthStateChanged(async user => {
+      if (user) {
+        mostrarPanel();
+        /* Carga las duraciones de servicios desde Firebase */
+        if (typeof cargarServicios === "function") await cargarServicios();
+        /* Actualiza el estado de citas que ya terminaron */
+        await marcarCitasCompletadas();
+        /* Filtra por defecto la fecha de hoy */
+        document.getElementById("filtroFecha").value = obtenerHoyLocal();
+        await cargarCitas();
+      } else {
+        document.getElementById("loginPanel").style.display = "flex";
+        document.getElementById("adminPanel").style.display = "none";
+      }
+    });
+
+    /* ── CARGA Y FILTRADO DE CITAS ──────────────────────────── */
+
+    /* Carga las citas del dia seleccionado en el filtro de fecha */
+    async function cargarCitas() {
+      viendoTodas = false;
+      document.getElementById("btnVerTodas").textContent      = "Ver todas";
+      document.getElementById("btnVerTodas").style.background = "#666";
+      const fecha = document.getElementById("filtroFecha").value;
+      if (!fecha) return;
+      const snap = await db.collection("citas")
+        .where("fecha", "==", fecha).orderBy("hora").get();
+      renderizarCitas(snap);
+    }
+
+    /* Alterna entre ver las citas del dia actual y ver TODAS las citas */
+    async function toggleVerTodas() {
+      if (!viendoTodas) {
+        viendoTodas = true;
+        document.getElementById("btnVerTodas").textContent      = "Ver hoy";
+        document.getElementById("btnVerTodas").style.background = "var(--rosa)";
+        /* Trae todas las citas ordenadas por fecha */
+        const snap = await db.collection("citas").orderBy("fecha").get();
+        renderizarCitas(snap);
+      } else {
+        /* Vuelve a mostrar solo las citas de hoy */
+        viendoTodas = false;
+        document.getElementById("btnVerTodas").textContent      = "Ver todas";
+        document.getElementById("btnVerTodas").style.background = "#666";
+        document.getElementById("filtroFecha").value = obtenerHoyLocal();
+        cargarCitas();
+      }
+    }
+
+    /* Busca citas por nombre o telefono del cliente */
+    async function buscarPorDatos() {
+      const nombre   = document.getElementById("buscarNombre").value.trim().toLowerCase();
+      const telefono = document.getElementById("buscarTelefono").value.trim();
+      if (!nombre && !telefono) {
+        alert("Escribe al menos un nombre o teléfono 🔍");
+        return;
+      }
+
+      /* Filtra por telefono en Firebase si se proporciono */
+      let query = db.collection("citas");
+      if (telefono) query = query.where("telefono", "==", telefono);
+      const snap = await query.get();
+
+      /* Filtra adicionalmente por nombre en el cliente si se proporciono */
+      const resultados = [];
+      snap.forEach(doc => {
+        const c = doc.data();
+        if (nombre && !c.nombre?.toLowerCase().includes(nombre)) return;
+        resultados.push(doc);
+      });
+
+      if (resultados.length === 0) {
+        document.getElementById("cuerpoTabla").innerHTML  = "";
+        document.getElementById("sinCitas").style.display = "block";
+        document.getElementById("sinCitas").textContent   = "No se encontraron citas con esos datos.";
+        return;
+      }
+      /* Renderiza usando el mismo formato que las demas consultas */
+      renderizarCitas({ empty: false, forEach: cb => resultados.forEach(cb) });
+    }
+
+    /* ── RENDERIZADO DE LA TABLA ─────────────────────────────── */
+
+    /* Genera las filas de la tabla a partir de los documentos de Firebase */
+    function renderizarCitas(snap) {
+      const tbody    = document.getElementById("cuerpoTabla");
+      const sinCitas = document.getElementById("sinCitas");
+      tbody.innerHTML = "";
+
+      if (snap.empty) {
+        sinCitas.style.display = "block";
+        sinCitas.textContent   = "No hay citas para esta fecha.";
+        return;
+      }
+      sinCitas.style.display = "none";
+
+      snap.forEach(doc => {
+        const c             = doc.data();
+        const estadoMostrar = calcularEstado(c);
+        const efecto        = c.efecto && c.efecto !== "" ? c.efecto : "—";
+
+        /* Escapa las comillas simples para que no rompan los onclick del HTML */
+        const nombreSeguro   = (c.nombre   || "").replace(/'/g, "\\'");
+        const servicioSeguro = (c.servicio || "").replace(/'/g, "\\'");
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td data-label="Cliente"  title="${c.nombre   || ""}">${c.nombre   || "—"}</td>
+          <td data-label="Teléfono">${c.telefono || "—"}</td>
+          <td data-label="Servicio" title="${c.servicio || ""}">${c.servicio || "—"}</td>
+          <td data-label="Efecto"   title="${efecto}">${efecto}</td>
+          <td data-label="Fecha">${c.fecha  || "—"}</td>
+          <td data-label="Hora">${c.hora   || "—"}</td>
+          <td data-label="Estado"><span class="badge ${estadoMostrar}">${estadoMostrar}</span></td>
+          <td>
+            <button class="btn-modificar"
+              onclick="abrirModal('${doc.id}','${nombreSeguro}','${servicioSeguro}','${c.fecha||""}','${c.hora||""}')">
+              📅 Modificar
+            </button>
+            <button class="btn-eliminar"
+              onclick="eliminarCita('${doc.id}','${nombreSeguro}')">
+              🗑️ Eliminar
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    /* ── ELIMINAR CITA ───────────────────────────────────────── */
+
+    /* Pide confirmacion y elimina la cita de Firebase si el admin acepta */
+    async function eliminarCita(idCita, nombre) {
+      const ok = await mostrarConfirm(
+        "🗑️ Eliminar cita",
+        `¿Seguro que deseas eliminar la cita de ${nombre}? Esta acción no se puede deshacer.`
+      );
+      if (!ok) return;
+
+      /* Elimina el documento de la coleccion "citas" en Firebase */
+      await db.collection("citas").doc(idCita).delete();
+      /* Registra la eliminacion en el historial */
+      await registrarHistorial(idCita, "cita_eliminada");
+
+      /* Recarga la tabla para reflejar el cambio */
+      if (viendoTodas) {
+        const snap = await db.collection("citas").orderBy("fecha").get();
+        renderizarCitas(snap);
+      } else {
+        cargarCitas();
+      }
+    }
+
+    /* ── MODAL DE MODIFICAR ─────────────────────────────────── */
+
+    /* Abre el modal de modificacion con los datos actuales de la cita */
+    function abrirModal(idCita, nombre, servicio, fechaActual, horaActual) {
+      citaSeleccionada     = idCita;
+      servicioSeleccionado = servicio;
+
+      /* Muestra el resumen de la cita que se va a modificar */
+      document.getElementById("resumenCita").textContent =
+        `${nombre} — ${servicio} — Fecha actual: ${fechaActual} ${horaActual}`;
+
+      /* Configura el input de fecha con la fecha actual como valor inicial */
+      document.getElementById("nuevaFechaInput").min   = obtenerHoyLocal();
+      document.getElementById("nuevaFechaInput").value = fechaActual;
+      document.getElementById("nuevaHoraInput").value  = horaActual;
+      document.getElementById("horariosGrid").innerHTML = "";
+      document.getElementById("cargandoHorarios").style.display = "none";
+
+      /* Muestra el modal */
+      document.getElementById("modalModificar").classList.add("activo");
+      /* Carga automaticamente los horarios disponibles para la fecha actual */
+      cargarHorariosModal();
+    }
+
+    /* Consulta los horarios disponibles para la fecha elegida en el modal
+       Excluye la cita actual para que su propio horario aparezca como disponible */
+    async function cargarHorariosModal() {
+      const fecha    = document.getElementById("nuevaFechaInput").value;
+      if (!fecha) return;
+
+      const grid     = document.getElementById("horariosGrid");
+      const cargando = document.getElementById("cargandoHorarios");
+
+      grid.innerHTML = "";
+      document.getElementById("nuevaHoraInput").value = "";
+      cargando.style.display = "block";
+
+      try {
+        /* Obtiene todas las citas del dia seleccionado */
+        const todasCitas = await obtenerCitasDelDia(fecha);
+        /* Excluye la cita que se esta modificando para que no se bloquee a si misma */
+        const sinActual  = todasCitas.filter(c => c.id !== citaSeleccionada);
+        const disponibles = generarHorariosDisponibles(sinActual, servicioSeleccionado, fecha);
+
+        cargando.style.display = "none";
+
+        if (disponibles.length === 0) {
+          grid.innerHTML = "<p style='color:#e53935;font-size:.9rem;'>No hay horarios disponibles para este día.</p>";
+          return;
+        }
+
+        /* Crea un boton por cada hora disponible */
+        disponibles.forEach(h => {
+          const btn = document.createElement("button");
+          btn.textContent = formatearHora(h);
+          btn.onclick = () => {
+            /* Desmarca todos los botones y marca el seleccionado */
+            document.querySelectorAll(".horarios-grid button")
+              .forEach(b => b.classList.remove("seleccionado"));
+            btn.classList.add("seleccionado");
+            /* Guarda la hora seleccionada en el campo oculto */
+            document.getElementById("nuevaHoraInput").value = h;
+          };
+          grid.appendChild(btn);
+        });
+
+      } catch (err) {
+        cargando.style.display = "none";
+        grid.innerHTML = "<p style='color:#e53935;font-size:.9rem;'>Error al cargar horarios.</p>";
+        console.error(err);
+      }
+    }
+
+    /* Guarda los cambios de la cita modificada en Firebase */
+    async function guardarModificacion() {
+      const nuevaFecha = document.getElementById("nuevaFechaInput").value;
+      const nuevaHora  = document.getElementById("nuevaHoraInput").value;
+
+      if (!nuevaFecha)       { alert("Selecciona una fecha"); return; }
+      if (!nuevaHora)        { alert("Selecciona una hora disponible ⏰"); return; }
+      if (!citaSeleccionada) return;
+
+      /* Actualiza la cita en Firebase con la nueva fecha y hora */
+      await modificarCita(citaSeleccionada, nuevaFecha, nuevaHora);
+      cerrarModal();
+      await mostrarConfirm("✅ Cita actualizada", "La cita fue modificada correctamente.");
+      cargarCitas();
+    }
+
+    /* Cierra el modal de modificacion y limpia las variables */
+    function cerrarModal() {
+      citaSeleccionada     = null;
+      servicioSeleccionado = "";
+      document.getElementById("modalModificar").classList.remove("activo");
+    }
+  </script>
+
+</body>
+</html>
