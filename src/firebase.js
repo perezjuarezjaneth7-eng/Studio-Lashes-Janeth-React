@@ -3,13 +3,12 @@ import { initializeApp } from "firebase/app";
 import { getFirestore } from "firebase/firestore";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyAg9C33_jUxLDmtrXn_uknVFUUBUsxHj_Y",
-  authDomain: "studio-lashes-janeth-gestion.firebaseapp.com",
-  projectId: "studio-lashes-janeth-gestion",
-  storageBucket: "studio-lashes-janeth-gestion.firebasestorage.app",
-  messagingSenderId: "57152055933",
-  appId: "1:57152055933:web:be4a774f8b342f56085f14",
-  measurementId: "G-7D3NL1DXLK"
+  apiKey: "AIzaSyDawsMXg79bOaG9j5zmtj1OxImkbrpan8I",
+  authDomain: "studio-lashes-janeth.firebaseapp.com",
+  projectId: "studio-lashes-janeth",
+  storageBucket: "studio-lashes-janeth.firebasestorage.app",
+  messagingSenderId: "65743484439",
+  appId: "1:65743484439:web:7a75055943d4c968994e52"
 };
 
 const app = initializeApp(firebaseConfig);
