@@ -6,7 +6,7 @@
 
 /* Objeto con las credenciales del proyecto de Firebase */
 const firebaseConfig = {
-  apiKey:            "AIzaSyDawsMXg79bOaG9j5zmtj1OxImkbrpan8I",
+  apiKey:            "AIzaSyAg9C33_jUxLDmtrXn_uknVFUUBsxHj_Y",
   authDomain:        "studio-lashes-janeth-gestion.firebaseapp.com",
   projectId:         "studio-lashes-janeth-gestion",
   storageBucket:     "studio-lashes-janeth-gestion.firebasestorage.app",
